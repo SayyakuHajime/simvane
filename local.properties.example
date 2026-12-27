@@ -1,0 +1,13 @@
+# Copy to local.properties (gitignored) and fill in your Android SDK path
+# plus optional carrier client parameters for live-mode carrier sync.
+sdk.dir=/path/to/Android/Sdk
+
+# Optional: carrier client parameters (required only for live-mode carrier sync)
+# simvane.telkomsel.clientId=
+# simvane.telkomsel.clientSecret=
+# simvane.telkomsel.aesPassword=
+# simvane.indosat.deviceId=
+# simvane.indosat.bui=
+# simvane.indosat.serviceKey=
+# simvane.indosat.authHeader=
+# simvane.byu.configAesKey=

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Industrial Copper SIM-Vane mark strictly inside 66dp safe zone (21..87) -->
+    <!-- Machined chamfered nano-SIM housing -->
+    <path
+        android:fillColor="#22262C"
+        android:strokeColor="#47F2F4F7"
+        android:strokeWidth="2.0"
+        android:pathData="M29,25 H65 L79,39 V81 A3,3 0,0 1,76 84 H32 A3,3 0,0 1,29 81 Z" />
+    <!-- Subtle etched ISO-7816 SIM contact pads inside card -->
+    <path
+        android:fillColor="#1CF0C46B"
+        android:strokeColor="#4AF0C46B"
+        android:strokeWidth="1.4"
+        android:pathData="M37,43 H71 A4,4 0,0 1,75 47 V73 A4,4 0,0 1,71 77 H37 A4,4 0,0 1,33 73 V47 A4,4 0,0 1,37 43 Z" />
+    <path
+        android:strokeColor="#4AF0C46B"
+        android:strokeWidth="1.2"
+        android:pathData="M47,43 V77 M61,43 V77 M33,55 H47 M33,66 H47 M61,55 H75 M61,66 H75 M47,55 H61 M47,66 H61" />
+    <!-- Signal Copper directional vane needle (lower facet) -->
+    <path
+        android:fillColor="#F25C19"
+        android:pathData="M40,71 L69,36 L60,72 L53,61 Z" />
+    <!-- Crisp ivory directional vane needle (upper facet) -->
+    <path
+        android:fillColor="#F2F4F7"
+        android:pathData="M40,71 L69,36 L50,49 L53,61 Z" />
+    <!-- Rollover mint pivot -->
+    <path
+        android:fillColor="#18C996"
+        android:pathData="M53.5,58.5m-3.6,0a3.6,3.6 0,1 1,7.2 0a3.6,3.6 0,1 1,-7.2 0" />
+</vector>

@@ -1,0 +1,346 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[default,scale=0.95]{sourcesanspro}
+\usepackage[a4paper,top=14mm,bottom=15mm,left=15mm,right=15mm]{geometry}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{positioning,fit,arrows.meta,calc,backgrounds}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+
+% --- Palette (neutral charcoal + muted slate navy, warm amber for warnings) ---
+\definecolor{ink}{HTML}{1E242B}
+\definecolor{muted}{HTML}{52606D}
+\definecolor{accent}{HTML}{2B4C7E}
+\definecolor{accentlight}{HTML}{EEF3F9}
+\definecolor{bordergray}{HTML}{D5DCE4}
+\definecolor{panelbg}{HTML}{F7F9FB}
+\definecolor{warnborder}{HTML}{B45309}
+\definecolor{warnbg}{HTML}{FFFBEB}
+\definecolor{warntext}{HTML}{78350F}
+
+\color{ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\renewcommand{\arraystretch}{1.22}
+
+% --- Header & Footer ---
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{bordergray}\leaders\hrule height \footrulewidth\hfill}}
+\fancyfoot[L]{\footnotesize\color{muted}All-in-One Indonesian Telco Client --- Comprehensive Project Plan}
+\fancyfoot[R]{\footnotesize\color{muted}Page \thepage\ of 3}
+
+% --- Section Headings ---
+\titleformat{\section}
+  {\normalsize\bfseries\color{accent}}
+  {\thesection.}{0.5em}{}[\vspace{2pt}{\color{bordergray}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{9pt}{5pt}
+
+\titleformat{\subsection}
+  {\small\bfseries\color{ink}}
+  {}{0pt}{}
+\titlespacing*{\subsection}{0pt}{6pt}{2.5pt}
+
+% --- List Spacing ---
+\setlist[itemize]{leftmargin=1.3em, itemsep=2pt, topsep=2pt, parsep=0pt}
+\setlist[enumerate]{leftmargin=1.5em, itemsep=2pt, topsep=2pt, parsep=0pt}
+
+% --- Callout Boxes ---
+\newtcolorbox{calloutbox}[1][]{
+  colback=accentlight,
+  colframe=accent,
+  boxrule=0pt,
+  leftrule=2.5pt,
+  arc=1.5pt,
+  left=7pt, right=7pt, top=5pt, bottom=5pt,
+  before skip=5pt, after skip=5pt,
+  #1
+}
+
+\newtcolorbox{warnbox}[1][]{
+  colback=warnbg,
+  colframe=warnborder,
+  boxrule=0pt,
+  leftrule=2.5pt,
+  arc=1.5pt,
+  left=7pt, right=7pt, top=5pt, bottom=5pt,
+  before skip=5pt, after skip=5pt,
+  #1
+}
+
+\newtcolorbox{formulabox}[1][]{
+  colback=panelbg,
+  colframe=bordergray,
+  boxrule=0.6pt,
+  arc=2pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  before skip=4pt, after skip=5pt,
+  #1
+}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+% ==============================================================================
+% PAGE 1: PRODUCT CONCEPT, MULTI-SIM REALITY & RISK BOUNDARY
+% ==============================================================================
+
+% Compact Title Header
+\noindent
+{\Large\bfseries\color{ink} All-in-One Indonesian Telco Client \& Promo Finder}\\[3pt]
+{\small\color{muted} Comprehensive Project Plan: Multi-SIM/eSIM Quota Dashboard, Personal CVM Promo Ranker, and Cross-Platform Roadmap}\\[5pt]
+{\footnotesize\color{muted}\textbf{Scope:} Personal Own-Account Client (Telkomsel, Indosat/IM3, XL/Axis, Tri, by.U) \quad$\cdot$\quad \textbf{Target:} Android first, Desktop \& iOS next \quad$\cdot$\quad \textbf{Date:} December 2026}
+\vspace{4pt}
+{\color{accent}\hrule height 1.2pt}
+\vspace{4pt}
+
+\section{What We Are Building (and What We Are Not)}
+
+When people say ``connect all internet providers into one app,'' there are actually \textbf{three completely different products}. Confusing them leads to wrong architecture and wasted months:
+
+\begin{center}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{3.1cm} Y L{3.6cm} L{3.3cm}@{}}
+\toprule
+\textbf{Product Class} & \textbf{How It Works} & \textbf{Sees Personal Promos?} & \textbf{Legal / Setup Cost} \\
+\midrule
+1. Reseller / PPOB & Uses official H2H aggregators (Digiflazz, VIP Reseller) to buy standard packages for any number. & \textbf{No.} Only generic public denominations. & Legal; easy API; low margin. \\
+\textbf{2. Own-Account Client (This Project)} & \textbf{Replaces MyTelkomsel, myIM3, myXL, bima+, by.U for your own SIMs via their private app APIs.} & \textbf{Yes.} Full access to personal CVM promos \& quota. & \textbf{Viable for personal use;} ToS risk if distributed publicly. \\
+3. Official B2B Partner & Direct telco contracts (Digihub, SinergiAPI, IOH Partner) for enterprise gifting/verification. & \textbf{No.} Designed for B2B gifting, not personal accounts. & Requires company (PT), PSE, months of onboarding. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Why this app is worth building (the real edge):} No carrier app will ever tell you, \emph{``Don't renew Telkomsel today --- your IM3 eSIM currently has a cheaper promo per usable GB.''} That \textbf{cross-operator advice} is the true product boundary, not just a prettier UI.
+
+\textbf{Strict MVP Feature Boundary (do not clone 6 super-apps):} Operator apps are bloated with games, loyalty points, e-wallets, and ads. Unify \textbf{only four core jobs} across all carriers:
+\begin{enumerate}
+  \item \textbf{Unified Quota \& Balance View:} See remaining data, expiry dates, and \emph{pulsa} for all your SIMs on one screen.
+  \item \textbf{Cross-SIM Promo Finder:} Pull personal CVM offers from every logged-in SIM and rank which package is genuinely best.
+  \item \textbf{Direct Package Purchase:} Buy the selected package via \emph{pulsa} deduction or dynamic QRIS payment.
+  \item \textbf{Session \& eSIM Expiry Manager:} Track which account tokens are about to expire and guide quick OTP refreshes.
+\end{enumerate}
+
+\section{How Multi-SIM \& eSIM Actually Works (Key Breakthrough)}
+
+Your phone supports \textbf{2 active SIM radios at once}, using \textbf{2 physical SIM slots + multiple stored eSIM profiles} that can be toggled in Settings. At first glance, that sounds like the app can only track 2 providers at once. \textbf{That assumption is false.}
+
+\begin{calloutbox}
+\small\textbf{Core Technical Rule:} A SIM card is needed \textbf{only to receive the SMS OTP during login} --- never to call the operator's API. API requests run over normal internet (Wi-Fi or whichever SIM has data), and your phone number is embedded in the saved auth token. Once logged in, \textbf{an eSIM can be switched OFF completely} and the app can still check its quota and personal promos until the token expires.
+\end{calloutbox}
+
+\textbf{What this means for the user experience:}
+\begin{itemize}
+  \item \textbf{Build a Card Dashboard, not an Account Switcher:} All 4--6+ of your numbers appear side-by-side at once (e.g., Telkomsel 3.2 GB / 5d left, XL 12 GB / 18d left, IM3 expired --- promo Rp 25k/15 GB available).
+  \item \textbf{The real bottleneck is token lifetime, not SIM slots:} The app stores token timestamps per number and alerts you early (\emph{``2 eSIMs need re-login this week''}) so you can batch-toggle eSIMs once instead of fighting surprise logouts.
+  \item \textbf{OS constraints you must design around:}
+  \begin{itemize}
+    \item \emph{Android OTP:} Google restricts \texttt{READ\_SMS} to default SMS apps. Use the official \textbf{SMS User Consent API} (one-tap autofill popup per login, Play-policy safe).
+    \item \emph{eSIM Toggling:} Normal apps cannot programmatically flip eSIM profiles on/off. Provide a \textbf{one-tap deep link} straight into Android's SIM settings screen.
+    \item \emph{iOS:} Apps cannot read SMS at all; rely on native iOS one-time-code keyboard autofill (\texttt{.oneTimeCode}).
+  \end{itemize}
+\end{itemize}
+
+\begin{warnbox}
+\footnotesize\textbf{\color{warntext}Honest Risk \& Maintenance Reality:} Because no public API exposes personal CVM promos, this app relies on reverse-engineered private mobile APIs. Consequence: (1) whenever a carrier updates its app signing/WAF, that driver breaks until patched; (2) public distribution (Play Store) risks ToS enforcement or account suspension. Keep it \textbf{strictly personal}, rate-limit background polling, and \textbf{never} bypass security controls if a carrier locks an endpoint down.
+\end{warnbox}
+
+\newpage
+% ==============================================================================
+% PAGE 2: ARCHITECTURE, OPERATOR DRIVERS & PROMO SCORING ENGINE
+% ==============================================================================
+
+\section{System Architecture}
+
+The single biggest architectural trap in a multi-platform telco app is \textbf{writing operator crypto/signers twice} (once for mobile, once for desktop). Because carrier signatures rotate, duplicating them doubles maintenance and guarantees bugs. Instead, all protocol logic lives in \textbf{one platform-free Shared Core}:
+
+\begin{center}
+\begin{tikzpicture}[
+  font=\footnotesize,
+  clientbox/.style={
+    rectangle, rounded corners=2pt, draw=accent, line width=0.7pt,
+    fill=accentlight, minimum width=5.2cm, minimum height=1.22cm,
+    text width=4.85cm, align=center, inner sep=4pt
+  },
+  corebox/.style={
+    rectangle, rounded corners=2pt, draw=ink!60, line width=0.6pt,
+    fill=white, minimum width=3.75cm, minimum height=1.15cm,
+    text width=3.45cm, align=center, inner sep=4pt
+  },
+  extboxL/.style={
+    rectangle, rounded corners=2pt, draw=ink!50, line width=0.6pt,
+    fill=panelbg, minimum width=10.6cm, minimum height=1.1cm,
+    text width=10.1cm, align=center, inner sep=4pt
+  },
+  extboxR/.style={
+    rectangle, rounded corners=2pt, draw=ink!50, line width=0.6pt,
+    fill=panelbg, minimum width=5.7cm, minimum height=1.1cm,
+    text width=5.3cm, align=center, inner sep=4pt
+  },
+  biarrow/.style={{Stealth[length=4.5pt,width=3.5pt]}-{Stealth[length=4.5pt,width=3.5pt]}, line width=0.7pt, draw=ink!75},
+  groupframe/.style={rectangle, rounded corners=3pt, draw=accent!75, dashed, line width=0.75pt, fill=panelbg, inner sep=7pt}
+]
+  % --- Row 1: Client UIs ---
+  \node[clientbox] (android) {\textbf{Android App (Primary)}\\{\scriptsize Compose UI, SMS User Consent,\\SIM Settings eSIM Deep Link}};
+  \node[clientbox, right=0.75cm of android] (desktop) {\textbf{Desktop (Win / Linux / macOS)}\\{\scriptsize System Tray Monitor, Price Table,\\90-Day Usage Charts}};
+  \node[clientbox, right=0.75cm of desktop] (ios) {\textbf{iOS App (Lightweight)}\\{\scriptsize Quota Cards, Promo List,\\System OTP Autofill Only}};
+
+  % --- Row 2: Shared Core modules (with internal header band inside dashed frame) ---
+  \node[corebox, below=1.75cm of android, xshift=0.35cm] (router) {\textbf{Prefix Router}\\{\scriptsize MSISDN $\rightarrow$ Carrier\\Unified Command API}};
+  \node[corebox, right=0.42cm of router] (drivers) {\textbf{Operator Drivers}\\{\scriptsize Per-ISP Crypto Signers\\\& HTTP Clients}};
+  \node[corebox, right=0.42cm of drivers] (vault) {\textbf{Session Vault}\\{\scriptsize Encrypted Tokens,\\Expiry \& Rotation Queue}};
+  \node[corebox, right=0.42cm of vault] (scorer) {\textbf{Promo Scorer}\\{\scriptsize Quota Normalizer \&\\Cross-SIM Arbitrage}};
+
+  % Internal title inside Shared Core frame (well clear of outer arrows)
+  \node[anchor=south west, font=\scriptsize\bfseries\color{accent}, inner sep=1pt] (coretitle)
+    at ([yshift=5pt]router.north west) {Shared Platform-Free Core Engine (1 Codebase --- Kotlin/KMP or Rust/UniFFI)};
+
+  % Core bounding box behind Row 2 + coretitle
+  \begin{scope}[on background layer]
+    \node[groupframe, fit=(coretitle)(router)(drivers)(vault)(scorer)] (coreframe) {};
+  \end{scope}
+
+  % --- Row 3: External Gateways & Local DB ---
+  \node[extboxL, below=1.15cm of coreframe.south west, anchor=north west] (gateways) {\textbf{Private Operator Gateways (HTTPS)}\\{\scriptsize Tri (\texttt{bima+}) $\cdot$ Indosat (\texttt{myIM3}) $\cdot$ XL/Axis (\texttt{myXL}) $\cdot$ by.U (\texttt{CXOS}) $\cdot$ Telkomsel (\texttt{api.telkomsel.com})}};
+  \node[extboxR, right=0.8cm of gateways] (storage) {\textbf{Local Encrypted Storage (SQLite)}\\{\scriptsize Active Sessions, Quota Snapshots,\\Personal Burn-Rate History}};
+
+  % --- Orthogonal Connectors (all labels in clear gutters, zero overlaps) ---
+  \coordinate (busY) at ($(android.south)!0.38!(coreframe.north)$);
+  \draw[line width=0.7pt, draw=ink!75] (android.south) -- (android.south |- busY);
+  \draw[line width=0.7pt, draw=ink!75] (desktop.south) -- (desktop.south |- busY);
+  \draw[line width=0.7pt, draw=ink!75] (ios.south) -- (ios.south |- busY);
+  \draw[line width=0.7pt, draw=ink!75] (android.south |- busY) -- (ios.south |- busY);
+  \draw[biarrow] (desktop.south |- busY) -- (desktop.south |- coreframe.north)
+    node[midway, right=5pt, font=\scriptsize\color{muted}] {Typed Core API};
+
+  % Core -> Gateways (aligned to gateways center-left) & Core -> Storage (aligned to storage center)
+  \draw[biarrow] (drivers.south |- coreframe.south) -- (drivers.south |- gateways.north)
+    node[midway, right=5pt, font=\scriptsize\color{muted}] {Signed HTTPS (OTP, Quota, CVM, QRIS)};
+  \draw[biarrow] (storage.north |- coreframe.south) -- (storage.north)
+    node[midway, right=5pt, font=\scriptsize\color{muted}] {Local Read / Write};
+\end{tikzpicture}
+\end{center}
+
+\section{Operator Coverage \& Integration Strategy}
+
+Six Indonesian operators means \textbf{six completely different auth/crypto protocols}, not one API with six URLs. Existing open-source tools --- especially \textbf{EnQuota} (MIT, TypeScript/Bun CLI+MCP) and \textbf{telbot} (Go, MyTelkomsel) --- serve as \textbf{protocol references and parity-test oracles}, not drop-in Android libraries (Bun/Node cannot run cleanly inside an Android APK).
+
+\begin{center}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{2.2cm} L{3.55cm} Y L{2.55cm} L{1.55cm}@{}}
+\toprule
+\textbf{Operator} & \textbf{Gateway} & \textbf{Auth / Crypto Shape} & \textbf{Open Reference} & \textbf{Build Wave} \\
+\midrule
+Tri (\texttt{bima+}) & {\scriptsize\texttt{bimaplus-api.ioh.co.id}} & Salted SHA-512 + guest token $\rightarrow$ OTP JWT. Simplest signer. & EnQuota (native TS) & \textbf{Wave 1} \\
+XL / Axis (\texttt{myXL}) & {\scriptsize\texttt{api.myxl.xlaxiata.co.id}} & CIAM OTP + AES-256-CBC (\texttt{xdata}) + HMAC-SHA512. Hardest signer. & EnQuota (verify live) & \textbf{Wave 1} \\
+Indosat (\texttt{myIM3}) & {\scriptsize\texttt{myim3api1.ioh.co.id}} & F5 TS01 WAF cookies + salted SHA-512; QRIS via Ottocash. & EnQuota (native TS) & \textbf{Wave 2} \\
+by.U & {\scriptsize\texttt{pidaw-app.cx.byu.id}} & Circles.Life CXOS; AES-decrypted secret + per-body HMAC-SHA256. & EnQuota (native TS) & \textbf{Wave 2} \\
+Telkomsel & {\scriptsize\texttt{api.telkomsel.com}} & RSA + AES payload encryption; Midtrans QRIS. Needs Go$\rightarrow$Core port. & \texttt{telbot} (Go binary) & \textbf{Wave 3} \\
+Smartfren & Undocumented & No maintained open client found; full reverse-engineering needed. & None & \textbf{Defer} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Why Wave 1 pairs Tri + XL/Axis:} Tri proves the full UI + session pipeline quickly; XL/Axis proves our core handles heavy custom crypto early. Note that \textbf{EnQuota does not implement Telkomsel natively} (it shells out to Go's \texttt{telbot}), so Telkomsel is budgeted explicitly in Wave 3.
+
+\section{``Most Worth It'' Promo Scoring Engine}
+
+Raw \textbf{Rp/GB is misleading} --- carriers make packages look cheap by stuffing them with app-locked quota (TikTok/YouTube only), city-locked local quota, 3--7 day expiry traps, or ``Unlimited'' plans throttled by a small FUP cap. The scorer normalizes every offer into \textbf{usable volume} first:
+
+\begin{formulabox}
+\footnotesize
+\setlength{\abovedisplayskip}{2pt}
+\setlength{\belowdisplayskip}{5pt}
+\begin{align*}
+  \text{Effective Quota (GB)} &= Q_{\text{main}} + 0.5\,Q_{\text{local}}^{\,*} + 0.3\,Q_{\text{app}}^{\,*} + 0.2\,Q_{\text{night}}^{\,*} + 1.0\,Q_{\text{FUP}} \\
+  \text{Effective Cost (Rp/GB)} &= \frac{\text{Package Price}}{\text{Effective Quota}}
+  \qquad\Big|\qquad
+  \text{Usage Fit} = \text{Effective Quota vs.\ }(\text{Daily Burn Rate} \times \text{Validity Days})
+\end{align*}
+{\scriptsize\color{muted}\raggedright $^*$Weights are customizable defaults: local quota counts only when your city matches; app quota counts only for apps you actually use; ``Unlimited'' is scored strictly by its FUP volume, never as $\infty$. Overwrite vs.\ stack rules are flagged before purchase.\par}
+\end{formulabox}
+
+\textbf{Transparent Output (never an opaque score):} Every ranked recommendation displays \textbf{three metrics} (Effective Rp/GB, Usage Fit, Expiry Risk) plus a \textbf{plain-language reason} --- e.g., \emph{``Rp 1,667/GB on IM3, but 8 GB is West Java local quota: great while in Bandung, wasted if traveling.''}
+
+\textbf{Pre-Build Kill Gate (3-Month Backtest):} Before spending weeks on mobile UI, replay 3 months of your real spending against the scorer. If cross-SIM arbitrage saves \textbf{less than ~10\%}, stop at a lightweight CLI/dashboard instead of maintaining a full multi-platform app.
+
+\newpage
+% ==============================================================================
+% PAGE 3: TECH STACK DECISION, PHASED ROADMAP & NEXT DECISIONS
+% ==============================================================================
+
+\section{Tech Stack Decision (Android, iOS, Windows, Linux, macOS)}
+
+Raw CPU speed is \textbf{not} a bottleneck here ($\sim$20 HTTP calls/day and a few hashes finish in microseconds in any language). The real decision criteria are: \textbf{(1) Android telephony depth} (SMS User Consent, SIM metadata, eSIM deep link), \textbf{(2) maintaining only one operator core}, and \textbf{(3) solo-dev UI workload}.
+
+\begin{center}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{2.8cm} L{2.4cm} L{3.2cm} L{2.7cm} L{1.3cm} Y@{}}
+\toprule
+\textbf{Architecture Option} & \textbf{Shared Core} & \textbf{Mobile UI (Android + iOS)} & \textbf{Desktop UI} & \textbf{UIs Built} & \textbf{Trade-off Verdict} \\
+\midrule
+\textbf{Option A: All-Compose} (KMP + CMP) & Kotlin (JVM / Native) & Jetpack Compose (native Android) + CMP iOS (stable 1.8+) & Compose Desktop (JVM, $\sim$60--90 MB, $\sim$150 MB RAM) & \textbf{1 UI} & \textbf{Fastest solo path.} Native Android APIs with zero plugins; one language everywhere. Desktop is heavier. \\
+\textbf{Option B: Rust Core + Tauri + Compose} & Rust + Mozilla UniFFI & Compose (Android+iOS) calling Rust via UniFFI & Tauri v2 (web UI, $\sim$8 MB, $\sim$70 MB RAM, ideal tray) & \textbf{2 UIs} & \textbf{Best desktop + CLI.} Core also compiles to standalone CLI/daemon. Higher initial FFI/build setup. \\
+Option C: Flutter + Dart (Not Recommended) & Dart (\texttt{pointycastle}) & Flutter (Skia/Impeller) + Kotlin channels for SMS/SIM & Flutter Desktop (thin Linux plugin ecosystem) & 1 UI & Forces Kotlin platform channels for Android telephony anyway, without giving native Compose or light desktop. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{calloutbox}
+\small\textbf{Clear Stack Recommendation:}
+\begin{itemize}
+  \item Choose \textbf{Option A (KMP + Compose Multiplatform)} if \textbf{Android is your main app} and Desktop is opened occasionally. One codebase, native Android telephony, fastest route to a working MVP.
+  \item Choose \textbf{Option B (Rust Core + UniFFI + Tauri v2 + Compose)} \textbf{only if} you want an \textbf{always-on lightweight desktop tray monitor} (Windows/Linux/macOS) \emph{and} a reusable CLI/daemon core --- accepting the extra UniFFI + second UI cost.
+\end{itemize}
+\end{calloutbox}
+
+\section{Phased Execution Roadmap (Zero to Working App)}
+
+Each phase ends with a concrete \textbf{Go / No-Go verification gate} so you never build UI on top of a broken carrier API.
+
+\begin{center}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{2.2cm} L{1.5cm} Y L{4.6cm}@{}}
+\toprule
+\textbf{Phase} & \textbf{Time} & \textbf{Concrete Deliverables} & \textbf{Verification Gate (Go / No-Go)} \\
+\midrule
+\textbf{Phase 0:} Validate \& Backtest & Days 1--3 & Check 3-month telco spend vs.\ public + CVM promos; probe live gateway reachability (stop before OTP); install/run \texttt{EnQuota} locally as reference oracle; lock Option A vs.\ B. & Real savings $\ge 10\%$ (or clear convenience value); target gateways reachable; stack locked. \\
+\textbf{Phase 1:} Core Spike (Wave 1) & Weeks 1--2 & Build platform-free core: Prefix Router, encrypted Token Vault, Tri (\texttt{bima+}) + XL/Axis (\texttt{myXL}) drivers (login, quota, CVM promo list). & Parity test passes: core responses match \texttt{EnQuota} output on live test accounts without crashes. \\
+\textbf{Phase 2:} Android MVP & Weeks 3--4 & Card dashboard showing all numbers at once; SMS User Consent one-tap OTP; Android SIM Settings eSIM deep link; expiry warning banner; QRIS/\emph{pulsa} purchase flow. & End-to-end demo on your real phone: check quota on an \textbf{inactive eSIM} + complete 1 real promo lookup. \\
+\textbf{Phase 3:} Scorer + Wave 2 \& 3 & Weeks 5--7 & Add \texttt{myIM3} + \texttt{by.U} drivers; port Telkomsel RSA/AES flow from Go \texttt{telbot}; ship normalized Promo Scorer with plain-language explanations + local 90-day burn-rate log. & Cross-SIM ranking flags genuinely better promo across $\ge 3$ operators with accurate FUP/local penalties. \\
+\textbf{Phase 4:} Desktop \& iOS & Weeks 8--10 & Package Desktop app (Compose Desktop for Option A, or Tauri v2 tray for Option B) on Linux/Windows/macOS; build lightweight iOS client using system OTP autofill. & Same Core binary/module runs unmodified across Android, Desktop, and iOS with synced session export. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Four Decisions Needed From You to Start Phase 0}
+
+Before writing a single line of code, confirm these four items so we scope Phase 0 tightly around your real setup:
+
+\begin{enumerate}
+  \item \textbf{Your Active Operators:} Which exact 2--4 operators are on your physical SIMs and stored eSIMs right now? (This sets our exact Wave 1 priority --- no point building XL first if you only use Telkomsel + IM3 + by.U.)
+  \item \textbf{Stack Choice (Option A vs.\ B):} Do you want \textbf{Option A (All-Compose / fastest Android-first MVP)} or \textbf{Option B (Rust core + Tauri v2 desktop tray + Compose mobile)}?
+  \item \textbf{MVP Purchase Boundary:} Should Phase 2 MVP be \textbf{Read + Compare Promos only} (safest, fastest; buy via official app or QRIS copy) or include \textbf{direct in-app QRIS / pulsa checkout} right away?
+  \item \textbf{Distribution Scope:} Confirm this stays a \textbf{personal self-built tool} (sideloaded APK + personal desktop binary), avoiding Play Store / public distribution ToS risks.
+\end{enumerate}
+
+\vspace{4pt}
+{\footnotesize\color{muted}\raggedright\textit{Reference notes from the 2026-12-07 Hermes session are stored in your local skill} \texttt{indonesian-telco-integration} (\texttt{operator-apis.md}, \texttt{package-value-scoring.md}, \texttt{multi-platform-client-stack.md}).\par}
+
+\end{document}
